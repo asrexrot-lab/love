@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Mithila ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body {
+            /* ব্লারি রোজ গার্ডেন ব্যাকগ্রাউন্ড */
+            background: linear-gradient(rgba(255, 192, 203, 0.4), rgba(255, 192, 203, 0.4)), 
+                        url('https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .proposal-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 4px solid #ff85a2;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 340px;
+            height: 480px; /* ফিক্সড হাইট যাতে বাটন ভেতরে বাউন্ডারি পায় */
+            text-align: center;
+            position: relative; /* বাটন পজিশন কন্ট্রোল করার জন্য */
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        #noBtn {
+            transition: all 0.2s ease;
+            position: absolute;
+            z-index: 100;
+            touch-action: none; /* মোবাইলে টাচ ডিলে বন্ধ করবে */
+        }
+
+        .yes-btn {
+            position: absolute;
+            left: 40px;
+            bottom: 40px;
+        }
+        
+        #noBtn {
+            right: 40px;
+            bottom: 40px;
+        }
+
+        .cat-gif {
+            width: 150px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body x-data="proposalLogic()">
+
+    <div x-show="!isAccepted" class="proposal-card">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzh6Ym96dm96dm96dm96dm96dm96dm96dm96dm96dm96dm96JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBpHFmxc62Qp5O8/giphy.gif" 
+             alt="Cute Heart" class="w-20 mb-4">
+        
+        <h1 class="text-3xl font-bold text-pink-600 mb-2">Mithila,</h1>
+        <p class="text-xl font-semibold text-gray-700">Will you marry me? 💍</p>
+        
+        <div class="w-full h-full relative overflow-hidden mt-4 border-t border-pink-100">
+            
+            <button @click="isAccepted = true" 
+                class="yes-btn bg-pink-500 text-white px-8 py-3 rounded-2xl font-bold shadow-lg active:scale-95">
+                Yes
+            </button>
+
+            <button id="noBtn" 
+                @touchstart="moveNoButton()" 
+                @mouseover="moveNoButton()"
+                class="bg-gray-400 text-white px-8 py-3 rounded-2xl font-bold shadow-md">
+                No
+            </button>
+        </div>
+    </div>
+
+    <div x-show="isAccepted" x-transition.scale.origin.center.duration.500ms 
+         class="fixed inset-0 bg-pink-50 flex flex-col items-center justify-center text-center p-6 z-[200]">
+        
+        <h1 class="text-4xl font-black text-pink-600 mb-4">I LOVE YOU! 💖</h1>
+        <p class="text-pink-400 text-lg mb-8">Jihad ❤️ Mithila <br> (Together Forever)</p>
+        
+        <img src="https://media.giphy.com/media/KztT2c4u8mYYUiMKdJ/giphy.gif" 
+             alt="Cat Kissing" class="cat-gif border-4 border-white shadow-xl w-64">
+             
+        <p class="mt-6 text-pink-300 italic">Best Valentine's Gift Ever!</p>
+    </div>
+
+    <script>
+        function proposalLogic() {
+            return {
+                isAccepted: false,
+                moveNoButton() {
+                    const btn = document.getElementById('noBtn');
+                    const container = btn.parentElement;
+                    
+                    // বাটনটি যাতে বর্ডারের একদম গায়ে না লেগে যায় সেজন্য কিছু মার্জিন
+                    const margin = 10;
+                    const maxX = container.clientWidth - btn.clientWidth - margin;
+                    const maxY = container.clientHeight - btn.clientHeight - margin;
+                    
+                    // নতুন র‍্যান্ডম পজিশন (বর্ডারের ভেতরে)
+                    const randomX = Math.max(margin, Math.floor(Math.random() * maxX));
+                    const randomY = Math.max(margin, Math.floor(Math.random() * maxY));
+                    
+                    btn.style.left = randomX + 'px';
+                    btn.style.top = randomY + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.bottom = 'auto';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
